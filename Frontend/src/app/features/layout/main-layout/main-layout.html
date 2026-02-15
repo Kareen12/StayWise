@@ -1,0 +1,55 @@
+<div class="app-container">
+  
+  <!-- overlay -->
+  @if (isSidebarOpen) {
+    <div class="overlay" (click)="toggleSidebar()"></div>
+  }
+
+  <aside class="sidebar" [class.open]="isSidebarOpen">
+    <div class="brand">
+        <h2>StayWise</h2>
+        <p>Smart Living</p>
+    </div>
+
+    <nav class="menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact : true}" (click)="toggleSidebar()">🏠 Dashboard</a>
+        <!-- routerLinkActive="active"
+        If current URL matches / → Angular adds class:
+        class="active"
+        Automatically.
+        Why powerful?
+        CSS can now style active page.
+        Dynamic UI. -->
+        <a routerLink="/tenant" routerLinkActive="active" (click)="toggleSidebar()">🧑 Tenant</a>
+        <a routerLink="/owner" routerLinkActive="active" (click)="toggleSidebar()">🏢 Owner</a>
+        <a routerLink="/admin" routerLinkActive="active" (click)="toggleSidebar()">🛠 Admin</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="navbar">
+  
+        <div class="left">
+            <button class="menu-btn" (click)="toggleSidebar()">☰</button>
+            <h3>{{ pageTitle }}</h3>
+        </div>
+
+        <div class="right">
+            @if (isLoggedIn) {
+            <span class="user">{{ user.name }}</span>
+            <div class="avatar">{{ user.name[0] }}</div>
+            } @else {
+            <button class="auth-btn">Login</button>
+            <button class="auth-btn outline">Register</button>
+            }
+        </div>
+
+</header>
+
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+
+</div>
