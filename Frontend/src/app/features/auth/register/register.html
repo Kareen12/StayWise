@@ -1,0 +1,35 @@
+<div class="auth-page">
+
+  <div class="auth-card">
+    <h2>Create account</h2>
+    <p class="subtitle">Join StayWise today</p>
+
+    <form class="form">
+      <input type="text" placeholder="Full name" />
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+
+      <select>
+        <option value="" disabled selected>Select role</option>
+        <option value="tenant">Tenant</option>
+        <option value="owner">Owner</option>
+      </select>
+
+      <button class="primary" (click)="register()">Register</button>
+    </form>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <button class="google">
+      Continue with Google
+    </button>
+
+    <p class="switch">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+
+</div>

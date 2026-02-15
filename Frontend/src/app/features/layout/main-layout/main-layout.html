@@ -35,12 +35,13 @@
         </div>
 
         <div class="right">
-            @if (isLoggedIn) {
+            @if (user) {
             <span class="user">{{ user.name }}</span>
-            <div class="avatar">{{ user.name[0] }}</div>
+            <div class="avatar">{{ user.name.chartAt(0) }}</div>
+            <button class="auth-btn" (click)="logout()">Logout</button>
             } @else {
-            <button class="auth-btn">Login</button>
-            <button class="auth-btn outline">Register</button>
+            <button class="auth-btn" routerLink="/login">Login</button>
+            <button class="auth-btn outline" routerLink="/register">Register</button>
             }
         </div>
 

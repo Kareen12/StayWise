@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -26,7 +27,13 @@ export class MainLayout {
 // ✅ give me only when navigation FINISHED. Because after finish → URL is final.
 
 // Subscribe means: whenever filtered event happens run this code.
-  constructor(private router: Router){
+
+  user : any = null;
+  constructor(private router: Router, private auth: AuthService){
+    this.auth.user$.subscribe(u => {
+      this.user = u;
+    });
+
     this.router.events
     .pipe(filter(event => event instanceof NavigationEnd))
     .subscribe(() => {
@@ -47,9 +54,11 @@ export class MainLayout {
 
   isLoggedIn = true;
 
-  user = {
-    name:'kareen'
-  }
 
   pageTitle = 'Dashboard';
+
+  logout(){
+    this.auth.logout();
+    this.router.navigateByUrl('/login');
+  }
 }
